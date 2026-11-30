@@ -1,12 +1,10 @@
 #![no_std]
 #![no_main]
 
+use core::arch::global_asm;
 use core::panic::PanicInfo;
 
-#[macro_use]
-mod console;
-
-use console::sys_exit;
+global_asm!(include_str!("entry.asm"));
 
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
@@ -14,7 +12,6 @@ fn panic(_info: &PanicInfo) -> ! {
 }
 
 #[unsafe(no_mangle)]
-extern "C" fn _start() {
-    println!("Hello, world!");
-    sys_exit(0);
+pub fn rust_main() -> ! {
+    loop {}
 }
