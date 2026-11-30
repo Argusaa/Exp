@@ -5,8 +5,10 @@ use core::arch::global_asm;
 
 #[macro_use]
 mod console;
+mod batch;
 mod lang_items;
 mod sbi;
+mod trap;
 
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
@@ -40,31 +42,6 @@ pub fn rust_main() -> ! {
 
     clear_bss();
     println!("Hello, world!");
-    println!(
-        ".text [{:#x}, {:#x})",
-        stext as *const () as usize,
-        etext as *const () as usize
-    );
-    println!(
-        ".rodata [{:#x}, {:#x})",
-        srodata as *const () as usize,
-        erodata as *const () as usize
-    );
-    println!(
-        ".data [{:#x}, {:#x})",
-        sdata as *const () as usize,
-        edata as *const () as usize
-    );
-    println!(
-        "boot_stack [{:#x}, {:#x})",
-        boot_stack as *const () as usize,
-        boot_stack_top as *const () as usize
-    );
-    println!(
-        ".bss [{:#x}, {:#x})",
-        sbss as *const () as usize,
-        ebss as *const () as usize
-    );
-    println!("Hello, world!");
-    panic!("Shutdown machine!");
+    batch::init();
+    panic!("Batch manager initialized!");
 }
