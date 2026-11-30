@@ -8,6 +8,7 @@ mod console;
 mod batch;
 mod lang_items;
 mod sbi;
+mod syscall;
 mod trap;
 
 global_asm!(include_str!("entry.asm"));
@@ -27,21 +28,9 @@ fn clear_bss() {
 
 #[unsafe(no_mangle)]
 pub fn rust_main() -> ! {
-    unsafe extern "C" {
-        fn stext();
-        fn etext();
-        fn srodata();
-        fn erodata();
-        fn sdata();
-        fn edata();
-        fn sbss();
-        fn ebss();
-        fn boot_stack();
-        fn boot_stack_top();
-    }
-
     clear_bss();
     println!("Hello, world!");
+    trap::init();
     batch::init();
-    panic!("Batch manager initialized!");
+    batch::run_next_app();
 }

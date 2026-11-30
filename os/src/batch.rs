@@ -139,3 +139,27 @@ pub fn init() {
 pub fn print_app_info() {
     app_manager().inner.borrow().print_app_info();
 }
+
+pub fn run_next_app() -> ! {
+    let current_app = {
+        let inner = app_manager().inner.borrow();
+        let current_app = inner.get_current_app();
+        unsafe {
+            inner.load_app(current_app);
+        }
+        current_app
+    };
+    app_manager().inner.borrow_mut().move_to_next_app();
+
+    let context = KERNEL_STACK.push_context(TrapContext::app_init_context(
+        APP_BASE_ADDRESS,
+        USER_STACK.get_sp(),
+    ));
+    unsafe extern "C" {
+        fn __restore(context_address: usize);
+    }
+    unsafe {
+        __restore(context as *const _ as usize);
+    }
+    panic!("Unreachable after starting app_{current_app}");
+}
