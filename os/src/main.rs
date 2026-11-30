@@ -2,18 +2,13 @@
 #![no_main]
 
 use core::arch::global_asm;
-use core::panic::PanicInfo;
 
 #[macro_use]
 mod console;
+mod lang_items;
 mod sbi;
 
 global_asm!(include_str!("entry.asm"));
-
-#[panic_handler]
-fn panic(_info: &PanicInfo) -> ! {
-    loop {}
-}
 
 fn clear_bss() {
     unsafe extern "C" {
