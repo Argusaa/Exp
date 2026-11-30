@@ -1,4 +1,4 @@
-use std::fs::{read_dir, File};
+use std::fs::{File, read_dir};
 use std::io::{Result, Write};
 
 static TARGET_PATH: &str = "../user/target/riscv64gc-unknown-none-elf/release/";
