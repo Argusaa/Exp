@@ -5,7 +5,6 @@ use core::arch::global_asm;
 
 #[macro_use]
 mod console;
-mod batch;
 mod config;
 mod lang_items;
 mod loader;
@@ -34,6 +33,8 @@ pub fn rust_main() -> ! {
     clear_bss();
     println!("Hello, world!");
     trap::init();
-    batch::init();
-    batch::run_next_app();
+    loader::load_apps();
+    task::init();
+    task::run_first_task();
+    panic!("Unreachable in rust_main!");
 }
