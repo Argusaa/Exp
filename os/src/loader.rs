@@ -68,8 +68,7 @@ pub fn load_apps() {
     }
     let num_app_ptr = _num_app as *const () as *const usize;
     let num_app = get_num_app();
-    let starts =
-        unsafe { core::slice::from_raw_parts(num_app_ptr.add(1), num_app + 1) };
+    let starts = unsafe { core::slice::from_raw_parts(num_app_ptr.add(1), num_app + 1) };
     unsafe {
         asm!("fence.i");
     }
@@ -85,8 +84,7 @@ pub fn load_apps() {
                 starts[app_id + 1] - starts[app_id],
             )
         };
-        let destination =
-            unsafe { core::slice::from_raw_parts_mut(base as *mut u8, source.len()) };
+        let destination = unsafe { core::slice::from_raw_parts_mut(base as *mut u8, source.len()) };
         destination.copy_from_slice(source);
     }
 }
