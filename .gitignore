@@ -1,0 +1,6 @@
+reports/
+target/
+.tmp/
+*.swp
+*.swo
+os/src/link_app.S
