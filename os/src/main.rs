@@ -6,7 +6,9 @@ use core::arch::global_asm;
 #[macro_use]
 mod console;
 mod batch;
+mod config;
 mod lang_items;
+mod loader;
 mod sbi;
 mod syscall;
 mod trap;
