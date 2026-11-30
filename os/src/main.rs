@@ -9,6 +9,7 @@ mod lang_items;
 mod sbi;
 
 global_asm!(include_str!("entry.asm"));
+global_asm!(include_str!("link_app.S"));
 
 fn clear_bss() {
     unsafe extern "C" {
